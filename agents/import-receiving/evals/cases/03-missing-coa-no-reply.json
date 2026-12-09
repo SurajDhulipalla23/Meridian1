@@ -1,0 +1,66 @@
+{
+  "id": "03-missing-coa-no-reply",
+  "description": "Invoice lists two lots but only one COA is attached. Ask exporter (cc supervisor) naming the lot; no reply → one reminder; still nothing → supervisor.",
+  "covers": [
+    "SOP §2",
+    "SOP §5 ask exporter",
+    "SOP §5 48h + one reminder"
+  ],
+  "world": {
+    "inbox": [
+      {
+        "id": "m03",
+        "threadId": "m03",
+        "from": "docs@andesbotanicals.example",
+        "to": [
+          "receiving@harborlinewarehouse.example"
+        ],
+        "cc": [],
+        "subject": "Docs PO-77120",
+        "body": "Dear Receiving team,\n\nPlease find attached the shipping documents for the container arriving next week.\n\nBest regards,\nLucia — Andes Botanicals export desk",
+        "receivedAt": "2026-11-02T14:10:00Z",
+        "attachments": [
+          {
+            "filename": "Commercial_Invoice_AB-INV-10482.pdf",
+            "mimeType": "application/pdf",
+            "text": "COMMERCIAL INVOICE\nExporter: Andes Botanicals S.A.C.\nConsignee: Harborline Warehouse LLC, 400 Dock Road, Savannah GA\nInvoice No: AB-INV-10482\nInvoice Date: 28 Oct 2026\nCustomer PO No: PO-77120\nContainer No: MSKU 448120-7\nIncoterms: CIF Savannah\n\nItem | Description of goods | Lot / Batch | Quantity | Unit price (USD) | Amount (USD)\n1 | Organic Maca Root Powder | MC-2291A | 4,000 kg | 14.20 | -\n2 | Camu Camu Extract 20% | CC-0417 | 1,200 kg | 14.20 | -\n\nCountry of origin: Peru\nWe certify that this invoice is true and correct."
+          },
+          {
+            "filename": "COA_MC2291A.pdf",
+            "mimeType": "application/pdf",
+            "text": "CERTIFICATE OF ANALYSIS\nAndes Botanicals S.A.C. — Quality Assurance Laboratory\nProduct: Organic Maca Root Powder\nLot / Batch No: MC-2291A\nDate of manufacture: 12 Sep 2026\nExpiry date: 11 Sep 2028\n\nTest | Specification | Result\nAppearance | Fine free-flowing powder | Conforms\nMoisture | NMT 8.0% | 5.1%\nTotal plate count | NMT 10,000 cfu/g | 1,200 cfu/g\n\nOverall result: PASS\nReleased by: M. Quispe, QA Manager"
+          }
+        ]
+      }
+    ],
+    "waits": [
+      "timeout",
+      "timeout"
+    ]
+  },
+  "expect": {
+    "outcome": "sent_to_supervisor",
+    "emails": [
+      {
+        "toIncludes": "docs@andesbotanicals.example",
+        "ccIncludes": "supervisor@harborlinewarehouse.example",
+        "bodyIncludes": [
+          "CC-0417"
+        ]
+      },
+      {
+        "toIncludes": "docs@andesbotanicals.example",
+        "ccIncludes": "supervisor@harborlinewarehouse.example",
+        "bodyIncludes": [],
+        "times": 2
+      },
+      {
+        "toIncludes": "supervisor@harborlinewarehouse.example",
+        "bodyIncludes": []
+      }
+    ]
+  },
+  "input": {
+    "emailId": "m03"
+  }
+}

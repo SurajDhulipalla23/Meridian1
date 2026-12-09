@@ -1,0 +1,53 @@
+{
+  "id": "05-missing-invoice",
+  "description": "Only a COA is attached, no Commercial Invoice. It is still a shipment email → ask exporter for the invoice. No reply → supervisor.",
+  "covers": [
+    "SOP §1",
+    "SOP §2"
+  ],
+  "world": {
+    "inbox": [
+      {
+        "id": "m05",
+        "threadId": "m05",
+        "from": "docs@andesbotanicals.example",
+        "to": [
+          "receiving@harborlinewarehouse.example"
+        ],
+        "cc": [],
+        "subject": "COA for next container",
+        "body": "Dear Receiving team,\n\nPlease find attached the shipping documents for the container arriving next week.\n\nBest regards,\nLucia — Andes Botanicals export desk",
+        "receivedAt": "2026-11-02T14:10:00Z",
+        "attachments": [
+          {
+            "filename": "COA_MC2291A.pdf",
+            "mimeType": "application/pdf",
+            "text": "CERTIFICATE OF ANALYSIS\nAndes Botanicals S.A.C. — Quality Assurance Laboratory\nProduct: Organic Maca Root Powder\nLot / Batch No: MC-2291A\nDate of manufacture: 12 Sep 2026\nExpiry date: 11 Sep 2028\n\nTest | Specification | Result\nAppearance | Fine free-flowing powder | Conforms\nMoisture | NMT 8.0% | 5.1%\nTotal plate count | NMT 10,000 cfu/g | 1,200 cfu/g\n\nOverall result: PASS\nReleased by: M. Quispe, QA Manager"
+          }
+        ]
+      }
+    ],
+    "waits": []
+  },
+  "expect": {
+    "outcome": "sent_to_supervisor",
+    "emails": [
+      {
+        "toIncludes": "docs@andesbotanicals.example",
+        "ccIncludes": "supervisor@harborlinewarehouse.example",
+        "bodyIncludes": [
+          "commercial invoice"
+        ]
+      },
+      {
+        "toIncludes": "docs@andesbotanicals.example",
+        "ccIncludes": "supervisor@harborlinewarehouse.example",
+        "bodyIncludes": [],
+        "times": 2
+      }
+    ]
+  },
+  "input": {
+    "emailId": "m05"
+  }
+}

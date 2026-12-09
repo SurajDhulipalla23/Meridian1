@@ -1,0 +1,435 @@
+{
+  "board": {
+    "id": "import-receiving",
+    "name": "Inbound import receiving – document pre-check",
+    "description": "Before a container arrives, check the exporter's emailed paperwork so the dock can receive the shipment.",
+    "cards": [
+      {
+        "id": "t_email",
+        "type": "trigger",
+        "title": "Exporter emails shipment documents",
+        "details": "",
+        "fields": {
+          "source": "Email to the receiving inbox"
+        },
+        "position": {
+          "x": 0,
+          "y": 200
+        }
+      },
+      {
+        "id": "sys_gmail",
+        "type": "system",
+        "title": "Receiving inbox (Gmail)",
+        "details": "",
+        "fields": {
+          "used_for": "Where the exporter's documents arrive"
+        },
+        "position": {
+          "x": 0,
+          "y": 40
+        }
+      },
+      {
+        "id": "in_ci",
+        "type": "input",
+        "title": "Commercial Invoice",
+        "details": "",
+        "fields": {
+          "must_contain": [
+            "Invoice number",
+            "PO number",
+            "Products and lot numbers"
+          ],
+          "format": "PDF attachment"
+        },
+        "position": {
+          "x": 320,
+          "y": 0
+        }
+      },
+      {
+        "id": "in_coa",
+        "type": "input",
+        "title": "Certificate of Analysis (COA)",
+        "details": "",
+        "fields": {
+          "must_contain": [],
+          "format": "PDF attachment"
+        },
+        "position": {
+          "x": 620,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_review",
+        "type": "step",
+        "title": "Review the documents",
+        "details": "Open the attachments and read them.",
+        "fields": {
+          "who": "Receiving clerk"
+        },
+        "position": {
+          "x": 320,
+          "y": 200
+        }
+      },
+      {
+        "id": "r_present",
+        "type": "rule",
+        "title": "Are all required documents there?",
+        "details": "",
+        "fields": {
+          "condition": "We have the invoice and the COAs"
+        },
+        "position": {
+          "x": 620,
+          "y": 200
+        }
+      },
+      {
+        "id": "r_consistent",
+        "type": "rule",
+        "title": "Is the information consistent?",
+        "details": "",
+        "fields": {
+          "condition": "The documents match each other"
+        },
+        "position": {
+          "x": 920,
+          "y": 200
+        }
+      },
+      {
+        "id": "s_ask",
+        "type": "step",
+        "title": "Email the exporter about the problem",
+        "details": "",
+        "fields": {
+          "who": "Receiving clerk"
+        },
+        "position": {
+          "x": 770,
+          "y": 420
+        }
+      },
+      {
+        "id": "o_cleared",
+        "type": "outcome",
+        "title": "Cleared for receiving",
+        "details": "",
+        "fields": {
+          "notify": ""
+        },
+        "position": {
+          "x": 1220,
+          "y": 200
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "e1",
+        "from": "t_email",
+        "to": "s_review",
+        "label": ""
+      },
+      {
+        "id": "e2",
+        "from": "s_review",
+        "to": "r_present",
+        "label": ""
+      },
+      {
+        "id": "e3",
+        "from": "r_present",
+        "to": "r_consistent",
+        "label": "yes"
+      },
+      {
+        "id": "e4",
+        "from": "r_present",
+        "to": "s_ask",
+        "label": "no"
+      },
+      {
+        "id": "e5",
+        "from": "r_consistent",
+        "to": "o_cleared",
+        "label": "yes"
+      },
+      {
+        "id": "e6",
+        "from": "r_consistent",
+        "to": "s_ask",
+        "label": ""
+      },
+      {
+        "id": "e7",
+        "from": "sys_gmail",
+        "to": "t_email",
+        "label": ""
+      },
+      {
+        "id": "e8",
+        "from": "in_ci",
+        "to": "s_review",
+        "label": ""
+      },
+      {
+        "id": "e9",
+        "from": "in_coa",
+        "to": "s_review",
+        "label": ""
+      }
+    ],
+    "revision": 0,
+    "reviewRound": 1,
+    "updatedAt": "2026-12-09T00:13:43.995Z"
+  },
+  "comments": [
+    {
+      "id": "c_350ca575",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "in_coa"
+      },
+      "author": "ai",
+      "category": "missing_info",
+      "severity": "important",
+      "question": "What must it contain? (not filled in on “Certificate of Analysis (COA)”)",
+      "why": "A Input card without this leaves the agent guessing.",
+      "suggestion": "",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": "empty:in_coa:must_contain",
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_b1019eed",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "r_consistent"
+      },
+      "author": "ai",
+      "category": "ambiguity",
+      "severity": "blocking",
+      "question": "Some paths out of “Is the information consistent?” have no label. Which result of the check leads down each path?",
+      "why": "Unlabelled branches cannot be turned into logic.",
+      "suggestion": "",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": "rule-labels:r_consistent",
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_ca1250a4",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "s_ask"
+      },
+      "author": "ai",
+      "category": "structure",
+      "severity": "blocking",
+      "question": "What happens after “Email the exporter about the problem”? Nothing follows it.",
+      "why": "Every path has to end at an Outcome.",
+      "suggestion": "",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": "dead-end:s_ask",
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_f48580a9",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "r_present"
+      },
+      "author": "ai",
+      "category": "missing_info",
+      "severity": "blocking",
+      "question": "How many COAs does a shipment need: one for every lot on the invoice, one for every product, or just one per shipment?",
+      "why": "The agent could clear a shipment with a COA missing, or chase the exporter for one that isn't needed.",
+      "suggestion": "Require a COA for every product and lot number listed on the invoice. One file may cover several lots.",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": null,
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_8b9844f5",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "r_consistent"
+      },
+      "author": "ai",
+      "category": "ambiguity",
+      "severity": "blocking",
+      "question": "Which details must agree between the invoice and the COAs, and do any small differences count as a match (such as spacing or dashes in a lot number, or a shortened product name)?",
+      "why": "\"The documents match each other\" could mean very different checks, so bad paperwork might be cleared or good paperwork rejected.",
+      "suggestion": "Product names and lot numbers must agree. Ignore capitals, spaces and dashes in lot numbers, and have the receiving clerk check any other difference.",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": null,
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_5e21399a",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "in_ci"
+      },
+      "author": "ai",
+      "category": "missing_info",
+      "severity": "blocking",
+      "question": "Should the PO number, products and quantities on the invoice be checked against our own purchase order, and if so, where are purchase orders kept?",
+      "why": "The documents can agree with each other and still be for the wrong order, and the board only compares them with each other.",
+      "suggestion": "Check that the PO number exists and is open, and that every invoiced product is on that PO. Name the system or file where we look this up.",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": null,
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_bc3bb4ab",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "s_ask"
+      },
+      "author": "ai",
+      "category": "missing_info",
+      "severity": "blocking",
+      "question": "Should the agent send the problem email to the exporter on its own or leave a draft for the receiving clerk to approve, and who should receive it?",
+      "why": "A wrong or badly addressed email to an exporter cannot be taken back.",
+      "suggestion": "Draft a reply to the sender listing each problem, and send it only after the receiving clerk approves.",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": null,
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_f8dc1d3c",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "o_cleared"
+      },
+      "author": "ai",
+      "category": "missing_info",
+      "severity": "important",
+      "question": "When a shipment is cleared, who needs to be told, and how (for example an email to the dock or an entry in a tracking sheet)?",
+      "why": "\"Who needs to know?\" is blank, so the dock may never learn it can receive the shipment.",
+      "suggestion": "Email the dock team and the receiving clerk with the invoice number, PO number, products and lot numbers.",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": null,
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_b0ac52bd",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "connection",
+        "id": "e2"
+      },
+      "author": "ai",
+      "category": "edge_case",
+      "severity": "blocking",
+      "question": "If the invoice and COAs arrive in separate emails, how long should we wait for the rest before telling the exporter something is missing?",
+      "why": "Checking each email on its own would report documents as missing when they are still on the way.",
+      "suggestion": "Group documents by PO number or invoice number, and wait one business day after the first email before chasing.",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": null,
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_ceb7679c",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "card",
+        "id": "t_email"
+      },
+      "author": "ai",
+      "category": "ambiguity",
+      "severity": "important",
+      "question": "How can we tell that an email in the receiving inbox is an exporter's shipment paperwork and not something else?",
+      "why": "The agent could ignore real paperwork, or reply about missing documents to an unrelated email.",
+      "suggestion": "Process emails with PDF attachments from a list of known exporter addresses, and flag other apparent shipment documents to the receiving clerk.",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": null,
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    },
+    {
+      "id": "c_dac411b8",
+      "boardId": "import-receiving",
+      "anchor": {
+        "kind": "board",
+        "id": ""
+      },
+      "author": "ai",
+      "category": "edge_case",
+      "severity": "important",
+      "question": "If a shipment still isn't cleared as the container's arrival gets close, who should be warned, how far ahead, and how do we know the arrival date?",
+      "why": "The check is meant to finish before arrival, but no path handles an exporter who is slow to reply.",
+      "suggestion": "Warn the receiving clerk two business days before the expected arrival, and say where that date comes from.",
+      "status": "open",
+      "thread": [],
+      "resolution": null,
+      "round": 1,
+      "boardRevision": 0,
+      "fingerprint": null,
+      "createdAt": "2026-12-09T00:13:30.258Z",
+      "updatedAt": "2026-12-09T00:13:30.258Z"
+    }
+  ]
+}

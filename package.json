@@ -1,0 +1,31 @@
+{
+  "name": "meridian-whiteboard",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "agents/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:api & npm run dev:web",
+    "dev:api": "npm run dev -w @meridian/api",
+    "dev:web": "npm run dev -w @meridian/whiteboard",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "example:whiteboard": "tsx examples/import-receiving/walkthrough.ts",
+    "agent:scaffold": "tsx packages/agent-builder/src/cli.ts scaffold",
+    "agent:eval": "tsx packages/agent-builder/src/cli.ts eval",
+    "agent:heal": "tsx packages/agent-builder/src/cli.ts heal",
+    "agent:inbox": "tsx packages/agent-builder/src/cli.ts inbox",
+    "agent:worker": "tsx packages/agent-skeleton/src/temporal/worker.ts",
+    "agent:temporal": "tsx packages/agent-builder/src/cli.ts temporal",
+    "example:load": "tsx examples/import-receiving/load.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

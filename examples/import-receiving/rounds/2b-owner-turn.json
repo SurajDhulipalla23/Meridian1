@@ -1,0 +1,220 @@
+{
+  "replies": [
+    {
+      "commentId": "c_ec435ce5",
+      "action": "reply",
+      "text": "It happens when the exporter starts a new email instead of replying in the thread, for example to send a missing COA. I've added a check for this after the shipment paperwork check."
+    },
+    {
+      "commentId": "c_c7e9e050",
+      "action": "reply",
+      "text": "Don't clear it or ask the exporter: send it to me with the lot, product, result and expiry date. That applies to a Fail or an expiry less than 90 days after the date we received the email (not just already expired), and it comes before any missing paperwork, which should be listed too."
+    },
+    {
+      "commentId": "c_4c65ae77",
+      "action": "reply",
+      "text": "The container number comes from the Commercial Invoice and is required. If it's missing or unreadable, ask the exporter for it like any other missing value."
+    },
+    {
+      "commentId": "c_7fca3ae7",
+      "action": "reply",
+      "text": "We don't have a rule, so send these to me without emailing the exporter. Treat a new email that way if it shares an invoice number or lot number with an earlier shipment, or has COAs but no invoice."
+    },
+    {
+      "commentId": "c_bfdacc04",
+      "action": "reply",
+      "text": "Only a reply with an invoice or COA counts as a corrected submission. Ignore out-of-office replies and keep the 48-hour timer running; we don't have a rule for questions, \"we'll send it tomorrow\" or other messages, so send those to me."
+    },
+    {
+      "commentId": "c_a799cd6a",
+      "action": "reply",
+      "text": "Don't ignore it. If an attachment can't be opened or read, send the email to me."
+    },
+    {
+      "commentId": "c_aaec0839",
+      "action": "reply",
+      "text": "Send it to me without emailing the exporter, and don't try to split it."
+    },
+    {
+      "commentId": "c_dda8f08c",
+      "action": "reply",
+      "text": "One reminder after each problem email, with the 48-hour timer starting again each time. If there's still nothing 48 hours after that reminder, send it to me."
+    },
+    {
+      "commentId": "c_d4006170",
+      "action": "reply",
+      "text": "Leave them to me. Once a thread has been handed to the supervisor, the agent takes no further action on it."
+    }
+  ],
+  "canvas": {
+    "upsertCards": [
+      {
+        "id": "r_isdocs",
+        "type": "rule",
+        "title": "Is it shipment paperwork?",
+        "details": "",
+        "fields": {
+          "condition": "Can every attachment be opened and read (not password-protected or damaged)? If not, it goes to the supervisor. Otherwise, at least one attachment must be a Commercial Invoice or a Certificate of Analysis. Newsletters, rate sheets, general questions and out-of-office replies are not."
+        }
+      },
+      {
+        "id": "r_stray",
+        "type": "rule",
+        "title": "Follow-up in a new email?",
+        "details": "Applies to new emails, not replies in an existing thread.",
+        "fields": {
+          "condition": "Does the new email share an invoice number or lot number with an earlier shipment, or have COAs but no invoice?"
+        }
+      },
+      {
+        "id": "x_split",
+        "type": "exception",
+        "title": "Documents come in a separate email",
+        "details": "",
+        "fields": {
+          "when": "A new email, not a reply in the thread, shares an invoice number or lot number with an earlier shipment, or has COAs but no invoice",
+          "handling": "There is no standard rule for this. Send it to the supervisor without emailing the exporter."
+        }
+      },
+      {
+        "id": "r_quality",
+        "type": "rule",
+        "title": "Is there a quality problem?",
+        "details": "Comes before the paperwork checks. Don't ask the exporter to fix it. Send the supervisor the lot, product, result and expiry date, plus anything else found, including missing paperwork.",
+        "fields": {
+          "condition": "Does any COA show an overall result of Fail, or an expiry date less than 90 days after the date the email was received?"
+        }
+      },
+      {
+        "id": "in_ci",
+        "type": "input",
+        "title": "Commercial Invoice",
+        "details": "",
+        "fields": {
+          "must_contain": [
+            "Invoice number",
+            "PO number",
+            "Container number",
+            "Products and lot numbers"
+          ],
+          "format": "PDF attachment"
+        }
+      },
+      {
+        "id": "r_present",
+        "type": "rule",
+        "title": "Are all required documents there?",
+        "details": "Don't wait for more emails before asking for what's missing. If one email has two or more invoices, don't split it or email the exporter; send it to the supervisor.",
+        "fields": {
+          "condition": "There is one Commercial Invoice and one COA for every lot number on it (one COA covers exactly one lot), and no required value, including the container number on the invoice, is blank or unreadable. Two or more invoices with different invoice numbers in one email is a separate branch."
+        }
+      },
+      {
+        "id": "r_tries",
+        "type": "rule",
+        "title": "Already had two corrected submissions?",
+        "details": "",
+        "fields": {
+          "condition": "Has the exporter already sent a second corrected submission and the documents are still not right? Only a reply with an invoice or COA counts as a corrected submission."
+        }
+      },
+      {
+        "id": "r_reply",
+        "type": "rule",
+        "title": "What came back from the exporter?",
+        "details": "On a reply with an invoice or COA, re-run the whole check using all documents in the thread. A newer document for the same lot, or a newer invoice, replaces the older one. An out-of-office reply is ignored and the timer keeps running.",
+        "fields": {
+          "condition": "Within 48 hours, has a reply arrived, and does it have a readable invoice or COA, is it an out-of-office, or is it something else (a question, \"we'll send it tomorrow\", an unreadable attachment)? If nothing has arrived, has the reminder for the latest problem email been sent?"
+        }
+      },
+      {
+        "id": "s_remind",
+        "type": "step",
+        "title": "Send one reminder",
+        "details": "One reminder after each problem email. The 48-hour timer starts again each time.",
+        "fields": {
+          "who": "Receiving clerk"
+        }
+      },
+      {
+        "id": "o_supervisor",
+        "type": "outcome",
+        "title": "Sent to supervisor",
+        "details": "Once handed over, the agent takes no further action on that thread, even if the exporter sends more documents.",
+        "fields": {
+          "notify": "Receiving supervisor (supervisor@harborlinewarehouse.example)"
+        }
+      }
+    ],
+    "removeCardIds": [],
+    "upsertConnections": [
+      {
+        "id": "e10",
+        "from": "r_isdocs",
+        "to": "r_stray",
+        "label": "yes"
+      },
+      {
+        "id": "e21",
+        "from": "r_isdocs",
+        "to": "o_supervisor",
+        "label": "can't open or read"
+      },
+      {
+        "id": "e22",
+        "from": "r_stray",
+        "to": "x_split",
+        "label": "yes"
+      },
+      {
+        "id": "e23",
+        "from": "r_stray",
+        "to": "s_review",
+        "label": "no"
+      },
+      {
+        "id": "e2",
+        "from": "s_review",
+        "to": "r_quality",
+        "label": ""
+      },
+      {
+        "id": "e24",
+        "from": "r_quality",
+        "to": "o_supervisor",
+        "label": "yes"
+      },
+      {
+        "id": "e25",
+        "from": "r_quality",
+        "to": "r_present",
+        "label": "no"
+      },
+      {
+        "id": "e26",
+        "from": "r_present",
+        "to": "o_supervisor",
+        "label": "two or more invoices"
+      },
+      {
+        "id": "e16",
+        "from": "r_reply",
+        "to": "s_review",
+        "label": "replied with invoice or COA"
+      },
+      {
+        "id": "e27",
+        "from": "r_reply",
+        "to": "s_wait",
+        "label": "out-of-office"
+      },
+      {
+        "id": "e28",
+        "from": "r_reply",
+        "to": "o_supervisor",
+        "label": "question, other message or unreadable file"
+      }
+    ],
+    "removeConnectionIds": []
+  }
+}

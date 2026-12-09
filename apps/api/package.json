@@ -1,0 +1,15 @@
+{
+  "name": "@meridian/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "tsx watch --env-file-if-exists=../../.env src/server.ts", "start": "tsx --env-file-if-exists=../../.env src/server.ts" },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@meridian/reviewer": "*",
+    "@meridian/spec": "*",
+    "@supabase/supabase-js": "^2.47.10",
+    "hono": "^4.6.14",
+    "zod": "^4.1.13"
+  }
+}

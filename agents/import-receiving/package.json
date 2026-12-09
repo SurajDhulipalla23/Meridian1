@@ -1,0 +1,10 @@
+{
+  "name": "@meridian-agents/import-receiving",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@meridian/agent-skeleton": "*",
+    "zod": "^4.1.13"
+  }
+}

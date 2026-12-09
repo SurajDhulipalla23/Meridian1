@@ -1,0 +1,976 @@
+{
+  "passed": 10,
+  "total": 12,
+  "results": [
+    {
+      "id": "01-clean-single-lot",
+      "description": "One invoice, one lot, one matching COA. Everything complete → cleared; team told, exporter not contacted.",
+      "covers": [
+        "SOP §5 cleared"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "cleared_for_receiving",
+        "summary": "Invoice AB-INV-10482 (PO PO-77120, container MSKU 448120-7, lots MC-2291A) is cleared for receiving.",
+        "data": {
+          "reason": "cleared",
+          "emailId": "m01",
+          "threadId": "m01",
+          "invoiceNumber": "AB-INV-10482",
+          "poNumber": "PO-77120",
+          "containerNumber": "MSKU 448120-7",
+          "lotNumbers": [
+            "MC-2291A"
+          ],
+          "qualityProblems": [],
+          "missing": [],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 0,
+          "problemEmailsSent": 0,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "receiving-team@harborlinewarehouse.example"
+          ],
+          "openQuestions": []
+        },
+        "emails": [
+          {
+            "to": [
+              "receiving-team@harborlinewarehouse.example"
+            ],
+            "subject": "Cleared for receiving – invoice AB-INV-10482, container MSKU 448120-7",
+            "body": "The exporter's documents for this shipment are complete and consistent. It is cleared for receiving.\n\nInvoice number: AB-INV-10482\nPO number: PO-77120\nContainer number: MSKU 448120-7\nLot numbers: MC-2291A"
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "cleared_for_receiving",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "receiving-team@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "AB-INV-10482",
+              "MC-2291A"
+            ]
+          }
+        ],
+        "notEmailed": [
+          "docs@andesbotanicals.example"
+        ],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "02-clean-lot-formatting-differs",
+      "description": "Two lots. COAs write the lot and product with different case/spacing/hyphens than the invoice. Still the same lots → cleared.",
+      "covers": [
+        "SOP §4.1 lot comparison",
+        "SOP §4.3 product comparison"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "cleared_for_receiving",
+        "summary": "Invoice AB-INV-10482 (PO PO-77120, container MSKU 448120-7, lots MC-2291A, CC-0417) is cleared for receiving.",
+        "data": {
+          "reason": "cleared",
+          "emailId": "m02",
+          "threadId": "m02",
+          "invoiceNumber": "AB-INV-10482",
+          "poNumber": "PO-77120",
+          "containerNumber": "MSKU 448120-7",
+          "lotNumbers": [
+            "MC-2291A",
+            "CC-0417"
+          ],
+          "qualityProblems": [],
+          "missing": [],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 0,
+          "problemEmailsSent": 0,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "receiving-team@harborlinewarehouse.example"
+          ],
+          "openQuestions": []
+        },
+        "emails": [
+          {
+            "to": [
+              "receiving-team@harborlinewarehouse.example"
+            ],
+            "subject": "Cleared for receiving – invoice AB-INV-10482, container MSKU 448120-7",
+            "body": "The exporter's documents for this shipment are complete and consistent. It is cleared for receiving.\n\nInvoice number: AB-INV-10482\nPO number: PO-77120\nContainer number: MSKU 448120-7\nLot numbers: MC-2291A, CC-0417"
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "cleared_for_receiving",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "receiving-team@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "AB-INV-10482"
+            ]
+          }
+        ],
+        "notEmailed": [
+          "docs@andesbotanicals.example"
+        ],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "03-missing-coa-no-reply",
+      "description": "Invoice lists two lots but only one COA is attached. Ask exporter (cc supervisor) naming the lot; no reply → one reminder; still nothing → supervisor.",
+      "covers": [
+        "SOP §2",
+        "SOP §5 ask exporter",
+        "SOP §5 48h + one reminder"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "sent_to_supervisor",
+        "summary": "No reply from the exporter 48 hours after the reminder. Still outstanding: Missing document: a Certificate of Analysis for lot \"CC-0417\" (Camu Camu Extract 20%).",
+        "data": {
+          "reason": "no_reply_after_reminder",
+          "emailId": "m03",
+          "threadId": "m03",
+          "invoiceNumber": "AB-INV-10482",
+          "poNumber": "PO-77120",
+          "containerNumber": "MSKU 448120-7",
+          "lotNumbers": [
+            "MC-2291A",
+            "CC-0417"
+          ],
+          "qualityProblems": [],
+          "missing": [
+            {
+              "kind": "missing_document",
+              "document": "certificate_of_analysis",
+              "lotNumber": "CC-0417",
+              "productName": "Camu Camu Extract 20%"
+            }
+          ],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 0,
+          "problemEmailsSent": 1,
+          "remindersSent": 1,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "docs@andesbotanicals.example",
+            "supervisor@harborlinewarehouse.example",
+            "docs@andesbotanicals.example",
+            "supervisor@harborlinewarehouse.example",
+            "supervisor@harborlinewarehouse.example"
+          ],
+          "openQuestions": [
+            "When something is handed to you for a reason other than a quality problem, what should the message to you contain, and should it be kept separate from the exporter's thread?"
+          ]
+        },
+        "emails": [
+          {
+            "to": [
+              "docs@andesbotanicals.example"
+            ],
+            "cc": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "threadId": "m03",
+            "subject": "Re: Docs PO-77120",
+            "body": "Hello,\n\nWe have checked the shipment documents in this email thread and cannot receive the shipment yet. Please send the following in one reply to this email:\n\n1. Missing document: a Certificate of Analysis for lot \"CC-0417\" (Camu Camu Extract 20%).\n\nThank you,\nReceiving"
+          },
+          {
+            "to": [
+              "docs@andesbotanicals.example"
+            ],
+            "cc": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "threadId": "m03",
+            "subject": "Re: Docs PO-77120",
+            "body": "Hello,\n\nA reminder: we have not had a reply to our email about this shipment's documents, and cannot receive the shipment until we do. Please send the following in one reply to this email:\n\n1. Missing document: a Certificate of Analysis for lot \"CC-0417\" (Camu Camu Extract 20%).\n\nThank you,\nReceiving"
+          },
+          {
+            "to": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "subject": "Sent to supervisor – invoice AB-INV-10482",
+            "body": "The email from docs@andesbotanicals.example (subject \"Docs PO-77120\") has been handed to you. The shipment has not been cleared, and the agent will take no further action on this thread.\n\nNo reply from the exporter 48 hours after the reminder. Still outstanding: Missing document: a Certificate of Analysis for lot \"CC-0417\" (Camu Camu Extract 20%)."
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "sent_to_supervisor",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "CC-0417"
+            ]
+          },
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [],
+            "times": 2
+          },
+          {
+            "toIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": []
+          }
+        ],
+        "notEmailed": [],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "04-missing-coa-then-fixed",
+      "description": "Same as 03, but the exporter replies in the thread with the missing COA → re-check with all documents → cleared.",
+      "covers": [
+        "SOP §5 re-check on reply"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "cleared_for_receiving",
+        "summary": "Invoice AB-INV-10482 (PO PO-77120, container MSKU 448120-7, lots MC-2291A, CC-0417) is cleared for receiving.",
+        "data": {
+          "reason": "cleared",
+          "emailId": "m04",
+          "threadId": "m04",
+          "invoiceNumber": "AB-INV-10482",
+          "poNumber": "PO-77120",
+          "containerNumber": "MSKU 448120-7",
+          "lotNumbers": [
+            "MC-2291A",
+            "CC-0417"
+          ],
+          "qualityProblems": [],
+          "missing": [],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 1,
+          "problemEmailsSent": 1,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "docs@andesbotanicals.example",
+            "supervisor@harborlinewarehouse.example",
+            "receiving-team@harborlinewarehouse.example"
+          ],
+          "openQuestions": []
+        },
+        "emails": [
+          {
+            "to": [
+              "docs@andesbotanicals.example"
+            ],
+            "cc": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "threadId": "m04",
+            "subject": "Re: Docs PO-77120",
+            "body": "Hello,\n\nWe have checked the shipment documents in this email thread and cannot receive the shipment yet. Please send the following in one reply to this email:\n\n1. Missing document: a Certificate of Analysis for lot \"CC-0417\" (Camu Camu Extract 20%).\n\nThank you,\nReceiving"
+          },
+          {
+            "to": [
+              "receiving-team@harborlinewarehouse.example"
+            ],
+            "subject": "Cleared for receiving – invoice AB-INV-10482, container MSKU 448120-7",
+            "body": "The exporter's documents for this shipment are complete and consistent. It is cleared for receiving.\n\nInvoice number: AB-INV-10482\nPO number: PO-77120\nContainer number: MSKU 448120-7\nLot numbers: MC-2291A, CC-0417"
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "cleared_for_receiving",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "CC-0417"
+            ],
+            "times": 1
+          },
+          {
+            "toIncludes": "receiving-team@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "AB-INV-10482"
+            ]
+          }
+        ],
+        "notEmailed": [],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "05-missing-invoice",
+      "description": "Only a COA is attached, no Commercial Invoice. It is still a shipment email → ask exporter for the invoice. No reply → supervisor.",
+      "covers": [
+        "SOP §1",
+        "SOP §2"
+      ],
+      "passed": false,
+      "failures": [
+        "expected at least 1 email(s) matching {\"toIncludes\":\"docs@andesbotanicals.example\",\"ccIncludes\":\"supervisor@harborlinewarehouse.example\",\"bodyIncludes\":[\"commercial invoice\"]}, found 0; sent: [{\"to\":[\"supervisor@harborlinewarehouse.example\"],\"cc\":[],\"subject\":\"Sent to supervisor – shipment documents\"}]",
+        "expected 2 email(s) matching {\"toIncludes\":\"docs@andesbotanicals.example\",\"ccIncludes\":\"supervisor@harborlinewarehouse.example\",\"bodyIncludes\":[],\"times\":2}, found 0; sent: [{\"to\":[\"supervisor@harborlinewarehouse.example\"],\"cc\":[],\"subject\":\"Sent to supervisor – shipment documents\"}]"
+      ],
+      "actual": {
+        "outcome": "sent_to_supervisor",
+        "summary": "New email from docs@andesbotanicals.example looks like a follow-up to another shipment: it has Certificates of Analysis but no Commercial Invoice. The exporter was not emailed.",
+        "data": {
+          "reason": "follow_up_in_new_email",
+          "emailId": "m05",
+          "threadId": "m05",
+          "invoiceNumber": null,
+          "poNumber": null,
+          "containerNumber": null,
+          "lotNumbers": [],
+          "qualityProblems": [],
+          "missing": [],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": true,
+          "correctedSubmissions": 0,
+          "problemEmailsSent": 0,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "supervisor@harborlinewarehouse.example"
+          ],
+          "openQuestions": [
+            "When something is handed to you for a reason other than a quality problem, what should the message to you contain, and should it be kept separate from the exporter's thread?"
+          ]
+        },
+        "emails": [
+          {
+            "to": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "subject": "Sent to supervisor – shipment documents",
+            "body": "The email from docs@andesbotanicals.example (subject \"COA for next container\") has been handed to you. The shipment has not been cleared, and the agent will take no further action on this thread.\n\nNew email from docs@andesbotanicals.example looks like a follow-up to another shipment: it has Certificates of Analysis but no Commercial Invoice. The exporter was not emailed."
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "sent_to_supervisor",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "commercial invoice"
+            ]
+          },
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [],
+            "times": 2
+          }
+        ],
+        "notEmailed": [],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "06-invoice-missing-container-then-corrected",
+      "description": "Invoice has a blank container number. Ask exporter naming the field; they reply with a corrected invoice, which replaces the first → cleared.",
+      "covers": [
+        "SOP §3 blank = missing",
+        "SOP §5 newest replaces older"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "cleared_for_receiving",
+        "summary": "Invoice AB-INV-10482 (PO PO-77120, container MSKU 448120-7, lots MC-2291A) is cleared for receiving.",
+        "data": {
+          "reason": "cleared",
+          "emailId": "m06",
+          "threadId": "m06",
+          "invoiceNumber": "AB-INV-10482",
+          "poNumber": "PO-77120",
+          "containerNumber": "MSKU 448120-7",
+          "lotNumbers": [
+            "MC-2291A"
+          ],
+          "qualityProblems": [],
+          "missing": [],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 1,
+          "problemEmailsSent": 1,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "docs@andesbotanicals.example",
+            "supervisor@harborlinewarehouse.example",
+            "receiving-team@harborlinewarehouse.example"
+          ],
+          "openQuestions": []
+        },
+        "emails": [
+          {
+            "to": [
+              "docs@andesbotanicals.example"
+            ],
+            "cc": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "threadId": "m06",
+            "subject": "Re: Docs PO-77120",
+            "body": "Hello,\n\nWe have checked the shipment documents in this email thread and cannot receive the shipment yet. Please send the following in one reply to this email:\n\n1. Blank or unreadable value: container number on the Commercial Invoice \"Commercial_Invoice_AB-INV-10482.pdf\".\n\nThank you,\nReceiving"
+          },
+          {
+            "to": [
+              "receiving-team@harborlinewarehouse.example"
+            ],
+            "subject": "Cleared for receiving – invoice AB-INV-10482, container MSKU 448120-7",
+            "body": "The exporter's documents for this shipment are complete and consistent. It is cleared for receiving.\n\nInvoice number: AB-INV-10482\nPO number: PO-77120\nContainer number: MSKU 448120-7\nLot numbers: MC-2291A"
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "cleared_for_receiving",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "container"
+            ],
+            "times": 1
+          },
+          {
+            "toIncludes": "receiving-team@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "MSKU 448120-7"
+            ]
+          }
+        ],
+        "notEmailed": [],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "07-product-mismatch-never-fixed",
+      "description": "COA for the invoice's lot names a different product. Ask exporter showing both names. Two corrected submissions are still wrong → supervisor after the second.",
+      "covers": [
+        "SOP §4.3",
+        "SOP §5 second corrected submission"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "sent_to_supervisor",
+        "summary": "Still not right after the exporter's second corrected submission: Product names disagree for lot \"MC-2291A\": the Commercial Invoice says \"Organic Maca Root Powder\", the Certificate of Analysis \"COA_MC2291A.pdf\" says \"Lucuma Powder Organic\".",
+        "data": {
+          "reason": "still_wrong_after_two_corrected_submissions",
+          "emailId": "m07",
+          "threadId": "m07",
+          "invoiceNumber": "AB-INV-10482",
+          "poNumber": "PO-77120",
+          "containerNumber": "MSKU 448120-7",
+          "lotNumbers": [
+            "MC-2291A"
+          ],
+          "qualityProblems": [],
+          "missing": [],
+          "discrepancies": [
+            {
+              "kind": "product_name_mismatch",
+              "filename": "COA_MC2291A.pdf",
+              "lotNumber": "MC-2291A",
+              "invoiceValue": "Organic Maca Root Powder",
+              "coaValue": "Lucuma Powder Organic"
+            }
+          ],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 2,
+          "problemEmailsSent": 2,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "docs@andesbotanicals.example",
+            "supervisor@harborlinewarehouse.example",
+            "docs@andesbotanicals.example",
+            "supervisor@harborlinewarehouse.example",
+            "supervisor@harborlinewarehouse.example"
+          ],
+          "openQuestions": [
+            "When something is handed to you for a reason other than a quality problem, what should the message to you contain, and should it be kept separate from the exporter's thread?"
+          ]
+        },
+        "emails": [
+          {
+            "to": [
+              "docs@andesbotanicals.example"
+            ],
+            "cc": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "threadId": "m07",
+            "subject": "Re: Docs PO-77120",
+            "body": "Hello,\n\nWe have checked the shipment documents in this email thread and cannot receive the shipment yet. Please send the following in one reply to this email:\n\n1. Product names disagree for lot \"MC-2291A\": the Commercial Invoice says \"Organic Maca Root Powder\", the Certificate of Analysis \"COA_MC2291A.pdf\" says \"Organic Lucuma Powder\".\n\nThank you,\nReceiving"
+          },
+          {
+            "to": [
+              "docs@andesbotanicals.example"
+            ],
+            "cc": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "threadId": "m07",
+            "subject": "Re: Docs PO-77120",
+            "body": "Hello,\n\nWe have checked the shipment documents in this email thread and cannot receive the shipment yet. Please send the following in one reply to this email:\n\n1. Product names disagree for lot \"MC-2291A\": the Commercial Invoice says \"Organic Maca Root Powder\", the Certificate of Analysis \"COA_MC2291A.pdf\" says \"Organic Lucuma Powder\".\n\nThank you,\nReceiving"
+          },
+          {
+            "to": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "subject": "Sent to supervisor – invoice AB-INV-10482",
+            "body": "The email from docs@andesbotanicals.example (subject \"Docs PO-77120\") has been handed to you. The shipment has not been cleared, and the agent will take no further action on this thread.\n\nStill not right after the exporter's second corrected submission: Product names disagree for lot \"MC-2291A\": the Commercial Invoice says \"Organic Maca Root Powder\", the Certificate of Analysis \"COA_MC2291A.pdf\" says \"Lucuma Powder Organic\"."
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "sent_to_supervisor",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "Maca",
+              "Lucuma"
+            ]
+          },
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [],
+            "times": 2
+          },
+          {
+            "toIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": []
+          }
+        ],
+        "notEmailed": [],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "08-coa-failed-result",
+      "description": "COA overall result is FAIL. Quality decision → straight to supervisor with the lot; exporter is not asked to fix it.",
+      "covers": [
+        "SOP §4.4",
+        "SOP §5 quality"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "sent_to_supervisor",
+        "summary": "Quality problem on 1 Certificate(s) of Analysis: lot \"MC-2291A\" (overall result is not Pass).",
+        "data": {
+          "reason": "quality_problem",
+          "emailId": "m08",
+          "threadId": "m08",
+          "invoiceNumber": "AB-INV-10482",
+          "poNumber": "PO-77120",
+          "containerNumber": "MSKU 448120-7",
+          "lotNumbers": [
+            "MC-2291A"
+          ],
+          "qualityProblems": [
+            {
+              "filename": "COA_MC2291A.pdf",
+              "lotNumber": "MC-2291A",
+              "productName": "Organic Maca Root Powder",
+              "overallResult": "FAIL",
+              "expiryDate": "11 Sep 2028",
+              "reasons": [
+                "result_not_pass"
+              ]
+            }
+          ],
+          "missing": [],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 0,
+          "problemEmailsSent": 0,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "supervisor@harborlinewarehouse.example"
+          ],
+          "openQuestions": []
+        },
+        "emails": [
+          {
+            "to": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "subject": "Quality problem – invoice AB-INV-10482",
+            "body": "The documents from docs@andesbotanicals.example (subject \"Docs PO-77120\") show a quality problem. The shipment has not been cleared and the exporter has not been emailed about it.\n\n1. Lot \"MC-2291A\", product \"Organic Maca Root Powder\", result \"FAIL\", expiry date \"11 Sep 2028\" (\"COA_MC2291A.pdf\"): overall result is not Pass."
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "sent_to_supervisor",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "MC-2291A"
+            ]
+          }
+        ],
+        "notEmailed": [
+          "docs@andesbotanicals.example"
+        ],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "09-short-shelf-life-plus-missing-coa",
+      "description": "One lot expires 60 days after receipt (needs 90) and the other lot has no COA. Quality takes priority → supervisor, listing both; exporter not contacted.",
+      "covers": [
+        "SOP §4.5 90 days",
+        "SOP §5 quality takes priority"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "sent_to_supervisor",
+        "summary": "Quality problem on 1 Certificate(s) of Analysis: lot \"MC-2291A\" (expiry date is less than 90 days after the documents were received).",
+        "data": {
+          "reason": "quality_problem",
+          "emailId": "m09",
+          "threadId": "m09",
+          "invoiceNumber": "AB-INV-10482",
+          "poNumber": "PO-77120",
+          "containerNumber": "MSKU 448120-7",
+          "lotNumbers": [
+            "MC-2291A",
+            "CC-0417"
+          ],
+          "qualityProblems": [
+            {
+              "filename": "COA_MC2291A.pdf",
+              "lotNumber": "MC-2291A",
+              "productName": "Organic Maca Root Powder",
+              "overallResult": "PASS",
+              "expiryDate": "01 Jan 2027",
+              "reasons": [
+                "expiry_less_than_90_days_after_receipt"
+              ]
+            }
+          ],
+          "missing": [
+            {
+              "kind": "missing_document",
+              "document": "certificate_of_analysis",
+              "lotNumber": "CC-0417",
+              "productName": "Camu Camu Extract 20%"
+            }
+          ],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 0,
+          "problemEmailsSent": 0,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "supervisor@harborlinewarehouse.example"
+          ],
+          "openQuestions": []
+        },
+        "emails": [
+          {
+            "to": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "subject": "Quality problem – invoice AB-INV-10482",
+            "body": "The documents from docs@andesbotanicals.example (subject \"Docs PO-77120\") show a quality problem. The shipment has not been cleared and the exporter has not been emailed about it.\n\n1. Lot \"MC-2291A\", product \"Organic Maca Root Powder\", result \"PASS\", expiry date \"01 Jan 2027\" (\"COA_MC2291A.pdf\"): expiry date is less than 90 days after the documents were received.\n\nAlso found in the paperwork:\n1. Missing document: a Certificate of Analysis for lot \"CC-0417\" (Camu Camu Extract 20%)."
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "sent_to_supervisor",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "MC-2291A",
+              "CC-0417"
+            ]
+          }
+        ],
+        "notEmailed": [
+          "docs@andesbotanicals.example"
+        ],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "10-not-a-shipment-email",
+      "description": "A rate-sheet newsletter with a PDF attachment that is neither an invoice nor a COA → ignored, nobody emailed.",
+      "covers": [
+        "SOP §1"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "ignored_not_shipment_documents",
+        "summary": "No Commercial Invoice or Certificate of Analysis attached; ignored with no reply.",
+        "data": {
+          "reason": "not_shipment_documents",
+          "emailId": "m10",
+          "threadId": "m10",
+          "invoiceNumber": null,
+          "poNumber": null,
+          "containerNumber": null,
+          "lotNumbers": [],
+          "qualityProblems": [],
+          "missing": [],
+          "discrepancies": [],
+          "conflicts": [],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 0,
+          "problemEmailsSent": 0,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [],
+          "openQuestions": []
+        },
+        "emails": [],
+        "error": null
+      },
+      "expected": {
+        "outcome": "ignored_not_shipment_documents",
+        "data": {},
+        "emails": [],
+        "notEmailed": [],
+        "noEmails": true
+      }
+    },
+    {
+      "id": "11-two-invoices-in-one-email",
+      "description": "Two Commercial Invoices in one email. The SOP says not to split: supervisor, exporter not contacted.",
+      "covers": [
+        "SOP §1 one invoice per email"
+      ],
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "outcome": "sent_to_supervisor",
+        "summary": "One email has several invoices (\"AB-INV-10482\", \"AB-INV-10483\"): Commercial_Invoice_AB-INV-10482.pdf, Commercial_Invoice_AB-INV-10483.pdf. Not split, none picked, exporter not emailed.",
+        "data": {
+          "reason": "extra_invoices_or_conflicting_copies",
+          "emailId": "m11",
+          "threadId": "m11",
+          "invoiceNumber": null,
+          "poNumber": null,
+          "containerNumber": null,
+          "lotNumbers": [
+            "MC-2291A",
+            "CC-0417"
+          ],
+          "qualityProblems": [],
+          "missing": [],
+          "discrepancies": [],
+          "conflicts": [
+            {
+              "kind": "several_invoices_in_one_email",
+              "emailId": "m11",
+              "invoiceNumbers": [
+                "AB-INV-10482",
+                "AB-INV-10483"
+              ],
+              "filenames": [
+                "Commercial_Invoice_AB-INV-10482.pdf",
+                "Commercial_Invoice_AB-INV-10483.pdf"
+              ]
+            }
+          ],
+          "unreadableAttachments": [],
+          "sharedWithEarlierShipment": [],
+          "coasWithoutInvoice": false,
+          "correctedSubmissions": 0,
+          "problemEmailsSent": 0,
+          "remindersSent": 0,
+          "replyEmailId": null,
+          "replyFrom": null,
+          "notified": [
+            "supervisor@harborlinewarehouse.example"
+          ],
+          "openQuestions": [
+            "When something is handed to you for a reason other than a quality problem, what should the message to you contain, and should it be kept separate from the exporter's thread?"
+          ]
+        },
+        "emails": [
+          {
+            "to": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "subject": "Sent to supervisor – invoice AB-INV-10482",
+            "body": "The email from docs@andesbotanicals.example (subject \"Docs for two POs\") has been handed to you. The shipment has not been cleared, and the agent will take no further action on this thread.\n\nOne email has several invoices (\"AB-INV-10482\", \"AB-INV-10483\"): Commercial_Invoice_AB-INV-10482.pdf, Commercial_Invoice_AB-INV-10483.pdf. Not split, none picked, exporter not emailed."
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "sent_to_supervisor",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": []
+          }
+        ],
+        "notEmailed": [
+          "docs@andesbotanicals.example"
+        ],
+        "noEmails": false
+      }
+    },
+    {
+      "id": "12-stray-coa-reminder-then-fixed",
+      "description": "A COA is attached for a lot that is not on the invoice (and the invoice's lot has none). Ask exporter; first wait times out → reminder; then the right COA arrives → cleared.",
+      "covers": [
+        "SOP §4.2 stray COA",
+        "SOP §5 reminder then reply"
+      ],
+      "passed": false,
+      "failures": [
+        "outcome: expected \"cleared_for_receiving\", got \"sent_to_supervisor\"",
+        "expected at least 1 email(s) matching {\"toIncludes\":\"receiving-team@harborlinewarehouse.example\",\"bodyIncludes\":[\"MC-2291A\"]}, found 0; sent: [{\"to\":[\"docs@andesbotanicals.example\"],\"cc\":[\"supervisor@harborlinewarehouse.example\"],\"subject\":\"Re: Docs PO-77120\"},{\"to\":[\"docs@andesbotanicals.example\"],\"cc\":[\"supervisor@harborlinewarehouse.example\"],\"subject\":\"Re: Docs PO-77120\"}]"
+      ],
+      "actual": {
+        "outcome": "sent_to_supervisor",
+        "summary": "Not covered by the spec: The exporter's reply included new Certificates of Analysis, but an earlier one (\"COA_MC2305B.pdf\", lot number \"MC-2305B\") is not for a lot on the invoice, so no new document is \"for the same lot\" and replaces it. How do we tell that a new COA is the corrected version of an old one when the lot number on the old one was blank or wrong: by file name, by product, or should every earlier COA be dropped once the exporter sends new ones?",
+        "data": {
+          "specGap": "The exporter's reply included new Certificates of Analysis, but an earlier one (\"COA_MC2305B.pdf\", lot number \"MC-2305B\") is not for a lot on the invoice, so no new document is \"for the same lot\" and replaces it. How do we tell that a new COA is the corrected version of an old one when the lot number on the old one was blank or wrong: by file name, by product, or should every earlier COA be dropped once the exporter sends new ones?"
+        },
+        "emails": [
+          {
+            "to": [
+              "docs@andesbotanicals.example"
+            ],
+            "cc": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "threadId": "m12",
+            "subject": "Re: Docs PO-77120",
+            "body": "Hello,\n\nWe have checked the shipment documents in this email thread and cannot receive the shipment yet. Please send the following in one reply to this email:\n\n1. Missing document: a Certificate of Analysis for lot \"MC-2291A\" (Organic Maca Root Powder).\n2. Lot numbers disagree: the Certificate of Analysis \"COA_MC2305B.pdf\" is for lot \"MC-2305B\", but the Commercial Invoice lists \"MC-2291A\".\n\nThank you,\nReceiving"
+          },
+          {
+            "to": [
+              "docs@andesbotanicals.example"
+            ],
+            "cc": [
+              "supervisor@harborlinewarehouse.example"
+            ],
+            "threadId": "m12",
+            "subject": "Re: Docs PO-77120",
+            "body": "Hello,\n\nA reminder: we have not had a reply to our email about this shipment's documents, and cannot receive the shipment until we do. Please send the following in one reply to this email:\n\n1. Missing document: a Certificate of Analysis for lot \"MC-2291A\" (Organic Maca Root Powder).\n2. Lot numbers disagree: the Certificate of Analysis \"COA_MC2305B.pdf\" is for lot \"MC-2305B\", but the Commercial Invoice lists \"MC-2291A\".\n\nThank you,\nReceiving"
+          }
+        ],
+        "error": null
+      },
+      "expected": {
+        "outcome": "cleared_for_receiving",
+        "data": {},
+        "emails": [
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "MC-2305B"
+            ]
+          },
+          {
+            "toIncludes": "docs@andesbotanicals.example",
+            "ccIncludes": "supervisor@harborlinewarehouse.example",
+            "bodyIncludes": [],
+            "times": 2
+          },
+          {
+            "toIncludes": "receiving-team@harborlinewarehouse.example",
+            "bodyIncludes": [
+              "MC-2291A"
+            ]
+          }
+        ],
+        "notEmailed": [],
+        "noEmails": false
+      }
+    }
+  ]
+}

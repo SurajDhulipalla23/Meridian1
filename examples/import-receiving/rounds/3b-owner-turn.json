@@ -1,0 +1,113 @@
+{
+  "replies": [
+    {
+      "commentId": "c_3b6ae316",
+      "action": "reply",
+      "text": "Only \"Pass\" (capitals don't matter) can be cleared. Any other wording, such as \"Pending\", \"Conditional\" or \"Conforms\", comes to me, and don't email the exporter about it; a blank or unreadable result still counts as missing."
+    },
+    {
+      "commentId": "c_a8978e0b",
+      "action": "reply",
+      "text": "We don't have a rule, so send those to me and don't email the exporter. That covers any expiry date that can be read more than one way or has no day, even if every reading looks more than 90 days out."
+    },
+    {
+      "commentId": "c_b3f4894c",
+      "action": "reply",
+      "text": "We don't have a rule; send it to me. Don't re-clear the shipment or email the exporter."
+    },
+    {
+      "commentId": "c_aa2f1e61",
+      "action": "reply",
+      "text": "Send it to me, even if the other files are readable, the same as a first email with an attachment we can't open."
+    },
+    {
+      "commentId": "c_34ad1cd7",
+      "action": "reply",
+      "text": "If anyone other than the exporter replies, whether that's me, a colleague or an outside party, the agent stops and leaves the thread to me. The agent's own emails and automatic out-of-office replies don't count."
+    }
+  ],
+  "canvas": {
+    "upsertCards": [
+      {
+        "id": "r_quality",
+        "type": "rule",
+        "title": "Is there a quality problem?",
+        "details": "Comes before the paperwork checks. Don't ask the exporter to fix it or email them about it. Send the supervisor the lot, product, result and expiry date, plus anything else found, including missing paperwork. A blank or unreadable value is missing information, not a quality problem.",
+        "fields": {
+          "condition": "Does any COA show any of these: an overall result with any wording other than Pass (ignore capitals), such as Fail, Pending, Conditional or Conforms; an expiry date that can be read more than one way (e.g. 03/04/2027) or has no day (e.g. April 2027); or an expiry date less than 90 days after the date the email was received?"
+        }
+      },
+      {
+        "id": "o_cleared",
+        "type": "outcome",
+        "title": "Cleared for receiving",
+        "details": "Email the invoice number, PO number, container number and lot numbers. Don't email the exporter. A later new or changed invoice or COA in the same thread goes to the supervisor.",
+        "fields": {
+          "notify": "receiving-team@harborlinewarehouse.example"
+        }
+      },
+      {
+        "id": "t_late",
+        "type": "trigger",
+        "title": "New documents after clearance",
+        "details": "The exporter replies in the same thread with a new or changed invoice or COA after the shipment was cleared.",
+        "fields": {
+          "source": "Reply in a cleared shipment's email thread"
+        }
+      },
+      {
+        "id": "x_late",
+        "type": "exception",
+        "title": "Documents change after clearance",
+        "details": "",
+        "fields": {
+          "when": "A new or changed invoice or COA arrives in the thread of a cleared shipment",
+          "handling": "Send it to the supervisor. Don't re-clear the shipment or email the exporter."
+        }
+      },
+      {
+        "id": "r_reply",
+        "type": "rule",
+        "title": "What came back in the thread?",
+        "details": "On a reply from the exporter with an invoice or COA and every file readable, re-run the whole check using all documents in the thread. A newer document for the same lot, or a newer invoice, replaces the older one. An automatic out-of-office from anyone is ignored and the timer keeps running. The agent's own emails don't count as replies.",
+        "fields": {
+          "condition": "Within 48 hours, has a reply arrived? If it is an automatic out-of-office, keep waiting. If a person other than the exporter sent it (supervisor, colleague or outside party), the agent stops and leaves the thread to the supervisor. If it is from the exporter: does it have an invoice or COA with every attachment readable, or is it something else (a question, \"we'll send it tomorrow\", or any unreadable attachment, even alongside readable ones)? If nothing has arrived, has the reminder for the latest problem email been sent?"
+        }
+      }
+    ],
+    "removeCardIds": [],
+    "upsertConnections": [
+      {
+        "id": "e16",
+        "from": "r_reply",
+        "to": "s_review",
+        "label": "exporter sent invoice or COA, all files readable"
+      },
+      {
+        "id": "e28",
+        "from": "r_reply",
+        "to": "o_supervisor",
+        "label": "question, other message or any unreadable file"
+      },
+      {
+        "id": "e29",
+        "from": "r_reply",
+        "to": "o_supervisor",
+        "label": "someone other than the exporter replied"
+      },
+      {
+        "id": "e30",
+        "from": "t_late",
+        "to": "x_late",
+        "label": ""
+      },
+      {
+        "id": "e31",
+        "from": "x_late",
+        "to": "o_supervisor",
+        "label": ""
+      }
+    ],
+    "removeConnectionIds": []
+  }
+}

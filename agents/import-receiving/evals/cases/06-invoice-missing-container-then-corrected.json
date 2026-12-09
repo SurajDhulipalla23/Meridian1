@@ -1,0 +1,79 @@
+{
+  "id": "06-invoice-missing-container-then-corrected",
+  "description": "Invoice has a blank container number. Ask exporter naming the field; they reply with a corrected invoice, which replaces the first → cleared.",
+  "covers": [
+    "SOP §3 blank = missing",
+    "SOP §5 newest replaces older"
+  ],
+  "world": {
+    "inbox": [
+      {
+        "id": "m06",
+        "threadId": "m06",
+        "from": "docs@andesbotanicals.example",
+        "to": [
+          "receiving@harborlinewarehouse.example"
+        ],
+        "cc": [],
+        "subject": "Docs PO-77120",
+        "body": "Dear Receiving team,\n\nPlease find attached the shipping documents for the container arriving next week.\n\nBest regards,\nLucia — Andes Botanicals export desk",
+        "receivedAt": "2026-11-02T14:10:00Z",
+        "attachments": [
+          {
+            "filename": "Commercial_Invoice_AB-INV-10482.pdf",
+            "mimeType": "application/pdf",
+            "text": "COMMERCIAL INVOICE\nExporter: Andes Botanicals S.A.C.\nConsignee: Harborline Warehouse LLC, 400 Dock Road, Savannah GA\nInvoice No: AB-INV-10482\nInvoice Date: 28 Oct 2026\nCustomer PO No: PO-77120\nContainer No: \nIncoterms: CIF Savannah\n\nItem | Description of goods | Lot / Batch | Quantity | Unit price (USD) | Amount (USD)\n1 | Organic Maca Root Powder | MC-2291A | 4,000 kg | 14.20 | -\n\nCountry of origin: Peru\nWe certify that this invoice is true and correct."
+          },
+          {
+            "filename": "COA_MC2291A.pdf",
+            "mimeType": "application/pdf",
+            "text": "CERTIFICATE OF ANALYSIS\nAndes Botanicals S.A.C. — Quality Assurance Laboratory\nProduct: Organic Maca Root Powder\nLot / Batch No: MC-2291A\nDate of manufacture: 12 Sep 2026\nExpiry date: 11 Sep 2028\n\nTest | Specification | Result\nAppearance | Fine free-flowing powder | Conforms\nMoisture | NMT 8.0% | 5.1%\nTotal plate count | NMT 10,000 cfu/g | 1,200 cfu/g\n\nOverall result: PASS\nReleased by: M. Quispe, QA Manager"
+          }
+        ]
+      }
+    ],
+    "waits": [
+      {
+        "id": "m06-r1",
+        "threadId": "m06",
+        "from": "docs@andesbotanicals.example",
+        "to": [
+          "receiving@harborlinewarehouse.example"
+        ],
+        "cc": [],
+        "subject": "RE: Docs PO-77120",
+        "body": "Corrected invoice attached, sorry.",
+        "receivedAt": "2026-11-03T08:00:00Z",
+        "attachments": [
+          {
+            "filename": "Commercial_Invoice_AB-INV-10482.pdf",
+            "mimeType": "application/pdf",
+            "text": "COMMERCIAL INVOICE\nExporter: Andes Botanicals S.A.C.\nConsignee: Harborline Warehouse LLC, 400 Dock Road, Savannah GA\nInvoice No: AB-INV-10482\nInvoice Date: 28 Oct 2026\nCustomer PO No: PO-77120\nContainer No: MSKU 448120-7\nIncoterms: CIF Savannah\n\nItem | Description of goods | Lot / Batch | Quantity | Unit price (USD) | Amount (USD)\n1 | Organic Maca Root Powder | MC-2291A | 4,000 kg | 14.20 | -\n\nCountry of origin: Peru\nWe certify that this invoice is true and correct."
+          }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "cleared_for_receiving",
+    "emails": [
+      {
+        "toIncludes": "docs@andesbotanicals.example",
+        "ccIncludes": "supervisor@harborlinewarehouse.example",
+        "bodyIncludes": [
+          "container"
+        ],
+        "times": 1
+      },
+      {
+        "toIncludes": "receiving-team@harborlinewarehouse.example",
+        "bodyIncludes": [
+          "MSKU 448120-7"
+        ]
+      }
+    ]
+  },
+  "input": {
+    "emailId": "m06"
+  }
+}

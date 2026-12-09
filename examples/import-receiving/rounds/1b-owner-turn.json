@@ -1,0 +1,288 @@
+{
+  "replies": [
+    {
+      "commentId": "c_350ca575",
+      "action": "reply",
+      "text": "Each COA must show product name, lot number, manufacture date, expiry date and overall result (Pass / Fail). A blank or unreadable value counts as missing."
+    },
+    {
+      "commentId": "c_b1019eed",
+      "action": "reply",
+      "text": "Yes, everything matches: cleared for receiving. No, anything disagrees: we ask the exporter, unless they've already sent two corrected submissions, in which case it comes to me."
+    },
+    {
+      "commentId": "c_ca1250a4",
+      "action": "reply",
+      "text": "Wait for the reply, then re-run the whole check on everything received in the thread, with the newest version of a document replacing the older one. No reply in 48 hours gets one reminder and another 48 hours; if there's still nothing, or it's still wrong after their second corrected submission, it comes to me."
+    },
+    {
+      "commentId": "c_f48580a9",
+      "action": "reply",
+      "text": "One Commercial Invoice, plus one COA for every lot number on it. One COA covers exactly one lot, so a single file doesn't cover several."
+    },
+    {
+      "commentId": "c_8b9844f5",
+      "action": "reply",
+      "text": "Every invoice lot needs a COA with the same lot number (ignore capitals, spaces and hyphens), no COA may be for a lot that isn't on the invoice, and the product name must match for each lot (ignore capitals and extra spaces only). Any other difference, including a shortened product name, is a discrepancy and goes back to the exporter."
+    },
+    {
+      "commentId": "c_5e21399a",
+      "action": "reply",
+      "text": "No, this pre-check doesn't compare the invoice against our purchase orders. It checks the emailed documents against each other."
+    },
+    {
+      "commentId": "c_bc3bb4ab",
+      "action": "reply",
+      "text": "My call: send it without waiting for approval, as a reply to the exporter in the same thread with me (supervisor@harborlinewarehouse.example) copied. List every problem in one message and show both values where they disagree."
+    },
+    {
+      "commentId": "c_f8dc1d3c",
+      "action": "reply",
+      "text": "Email receiving-team@harborlinewarehouse.example with the invoice number, PO number, container number and lot numbers. Don't email the exporter."
+    },
+    {
+      "commentId": "c_b0ac52bd",
+      "action": "reply",
+      "text": "No waiting period: one email is one shipment, so ask for what's missing straight away and count anything they send back in that thread. We don't have a rule for documents arriving in a separate new email, so send those to me."
+    },
+    {
+      "commentId": "c_ceb7679c",
+      "action": "reply",
+      "text": "It has at least one attachment that is a Commercial Invoice or a Certificate of Analysis. Anything else (newsletters, rate sheets, general questions, out-of-office) is ignored with no reply."
+    },
+    {
+      "commentId": "c_dac411b8",
+      "action": "reply",
+      "text": "We don't have a rule for warnings based on arrival date, so don't build one into this pre-check. Follow-up runs on the 48-hour reply timers, and then it comes to me."
+    }
+  ],
+  "canvas": {
+    "upsertCards": [
+      {
+        "id": "in_coa",
+        "type": "input",
+        "title": "Certificate of Analysis (COA)",
+        "details": "One COA per lot. A blank or unreadable value counts as missing.",
+        "fields": {
+          "must_contain": [
+            "Product name",
+            "Lot number",
+            "Manufacture date",
+            "Expiry date",
+            "Overall result (Pass / Fail)"
+          ],
+          "format": "PDF attachment"
+        }
+      },
+      {
+        "id": "r_isdocs",
+        "type": "rule",
+        "title": "Is it shipment paperwork?",
+        "details": "",
+        "fields": {
+          "condition": "At least one attachment is a Commercial Invoice or a Certificate of Analysis. Newsletters, rate sheets, general questions and out-of-office replies are not."
+        }
+      },
+      {
+        "id": "o_ignored",
+        "type": "outcome",
+        "title": "Ignored – not shipment documents",
+        "details": "No reply and no action.",
+        "fields": {
+          "notify": "Nobody"
+        }
+      },
+      {
+        "id": "r_present",
+        "type": "rule",
+        "title": "Are all required documents there?",
+        "details": "Don't wait for more emails before asking for what's missing.",
+        "fields": {
+          "condition": "There is one Commercial Invoice and one COA for every lot number on it (one COA covers exactly one lot), and no required value is blank or unreadable."
+        }
+      },
+      {
+        "id": "r_consistent",
+        "type": "rule",
+        "title": "Is the information consistent?",
+        "details": "The invoice is not compared against our own purchase orders.",
+        "fields": {
+          "condition": "All of these hold: every invoice lot has a COA with the same lot number (ignore capitals, spaces and hyphens); no COA is for a lot that isn't on the invoice; the product name on each COA matches the invoice line for that lot (ignore capitals and extra spaces only). Any other difference is a discrepancy."
+        }
+      },
+      {
+        "id": "r_tries",
+        "type": "rule",
+        "title": "Already had two corrected submissions?",
+        "details": "",
+        "fields": {
+          "condition": "Has the exporter already sent a second corrected submission and the documents are still not right?"
+        }
+      },
+      {
+        "id": "s_ask",
+        "type": "step",
+        "title": "Email the exporter about the problem",
+        "details": "Sent without waiting for approval, as a reply in the same thread to the exporter, copying supervisor@harborlinewarehouse.example. List every problem in one message: missing document and lot, blank field and document, and both values where they disagree.",
+        "fields": {
+          "who": "Receiving clerk"
+        }
+      },
+      {
+        "id": "s_wait",
+        "type": "step",
+        "title": "Wait for the exporter's reply",
+        "details": "Wait up to 48 hours, and another 48 hours after a reminder.",
+        "fields": {
+          "who": "Receiving clerk"
+        }
+      },
+      {
+        "id": "r_reply",
+        "type": "rule",
+        "title": "Did the exporter reply?",
+        "details": "On a reply, re-run the whole check using all documents in the thread. A newer document for the same lot, or a newer invoice, replaces the older one.",
+        "fields": {
+          "condition": "Has a reply arrived within 48 hours, and if not, has the one reminder already been sent?"
+        }
+      },
+      {
+        "id": "s_remind",
+        "type": "step",
+        "title": "Send one reminder",
+        "details": "Only one reminder is sent.",
+        "fields": {
+          "who": "Receiving clerk"
+        }
+      },
+      {
+        "id": "o_supervisor",
+        "type": "outcome",
+        "title": "Sent to supervisor",
+        "details": "",
+        "fields": {
+          "notify": "Receiving supervisor (supervisor@harborlinewarehouse.example)"
+        }
+      },
+      {
+        "id": "o_cleared",
+        "type": "outcome",
+        "title": "Cleared for receiving",
+        "details": "Email the invoice number, PO number, container number and lot numbers. Don't email the exporter.",
+        "fields": {
+          "notify": "receiving-team@harborlinewarehouse.example"
+        }
+      },
+      {
+        "id": "x_split",
+        "type": "exception",
+        "title": "Documents come in a separate email",
+        "details": "",
+        "fields": {
+          "when": "Documents for a shipment arrive in a new email instead of the same thread",
+          "handling": "There is no rule for this. Send it to the supervisor."
+        }
+      }
+    ],
+    "removeCardIds": [],
+    "upsertConnections": [
+      {
+        "id": "e1",
+        "from": "t_email",
+        "to": "r_isdocs",
+        "label": ""
+      },
+      {
+        "id": "e10",
+        "from": "r_isdocs",
+        "to": "s_review",
+        "label": "yes"
+      },
+      {
+        "id": "e11",
+        "from": "r_isdocs",
+        "to": "o_ignored",
+        "label": "no"
+      },
+      {
+        "id": "e3",
+        "from": "r_present",
+        "to": "r_consistent",
+        "label": "yes"
+      },
+      {
+        "id": "e4",
+        "from": "r_present",
+        "to": "r_tries",
+        "label": "no"
+      },
+      {
+        "id": "e5",
+        "from": "r_consistent",
+        "to": "o_cleared",
+        "label": "yes"
+      },
+      {
+        "id": "e6",
+        "from": "r_consistent",
+        "to": "r_tries",
+        "label": "no"
+      },
+      {
+        "id": "e12",
+        "from": "r_tries",
+        "to": "s_ask",
+        "label": "no"
+      },
+      {
+        "id": "e13",
+        "from": "r_tries",
+        "to": "o_supervisor",
+        "label": "yes"
+      },
+      {
+        "id": "e14",
+        "from": "s_ask",
+        "to": "s_wait",
+        "label": ""
+      },
+      {
+        "id": "e15",
+        "from": "s_wait",
+        "to": "r_reply",
+        "label": ""
+      },
+      {
+        "id": "e16",
+        "from": "r_reply",
+        "to": "s_review",
+        "label": "replied"
+      },
+      {
+        "id": "e17",
+        "from": "r_reply",
+        "to": "s_remind",
+        "label": "no reply in 48 hours"
+      },
+      {
+        "id": "e18",
+        "from": "s_remind",
+        "to": "s_wait",
+        "label": ""
+      },
+      {
+        "id": "e19",
+        "from": "r_reply",
+        "to": "o_supervisor",
+        "label": "no reply 48 hours after reminder"
+      },
+      {
+        "id": "e20",
+        "from": "x_split",
+        "to": "o_supervisor",
+        "label": ""
+      }
+    ],
+    "removeConnectionIds": []
+  }
+}

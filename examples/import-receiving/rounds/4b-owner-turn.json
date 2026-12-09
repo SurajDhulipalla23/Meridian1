@@ -1,0 +1,93 @@
+{
+  "replies": [
+    {
+      "commentId": "c_21a91a85",
+      "action": "reply",
+      "text": "We don't have a written rule, so here's my call: the exporter is the address that sent the first email, plus any address copied on that first email at the same company domain. A reply from anyone else comes to me and the agent stops."
+    },
+    {
+      "commentId": "c_61f49c70",
+      "action": "reply",
+      "text": "Send it to me without emailing the exporter, whether it's two different COAs for one lot or two versions of the invoice with the same number. Exact duplicate copies of the same file count once."
+    },
+    {
+      "commentId": "c_2e74227b",
+      "action": "reply",
+      "text": "There's no written rule for re-checks, so I'm deciding: count the 90 days from the date we received the latest email with an invoice or COA."
+    },
+    {
+      "commentId": "c_a1e505b3",
+      "action": "reply",
+      "text": "Any reply from the exporter after clearance comes to me, including a message with no attachment or a file that won't open. Automatic out-of-office replies are ignored."
+    }
+  ],
+  "canvas": {
+    "upsertCards": [
+      {
+        "id": "r_reply",
+        "type": "rule",
+        "title": "What came back in the thread?",
+        "details": "\"The exporter\" means the address that sent the first email, plus any address copied on that first email at the same company domain. On a reply from the exporter with an invoice or COA and every file readable, re-run the whole check using all documents in the thread. A newer document for the same lot, or a newer invoice, replaces the older one. An automatic out-of-office from anyone is ignored and the timer keeps running. The agent's own emails don't count as replies.",
+        "fields": {
+          "condition": "Within 48 hours, has a reply arrived? If it is an automatic out-of-office, keep waiting. If a person other than the exporter sent it (supervisor, colleague, outside party or any other address), the agent stops and leaves the thread to the supervisor. The exporter is only the address that sent the first email, or an address copied on that first email at the same company domain. If it is from the exporter: does it have an invoice or COA with every attachment readable, or is it something else (a question, \"we'll send it tomorrow\", or any unreadable attachment, even alongside readable ones)? If nothing has arrived, has the reminder for the latest problem email been sent?"
+        }
+      },
+      {
+        "id": "r_present",
+        "type": "rule",
+        "title": "Are all required documents there?",
+        "details": "Don't wait for more emails before asking for what's missing. If one email has two or more invoices, two versions of the same invoice, or two different COAs for the same lot, don't split it, pick one or email the exporter; send it to the supervisor. Exact duplicate copies of the same file count once.",
+        "fields": {
+          "condition": "There is one Commercial Invoice and one COA for every lot number on it (one COA covers exactly one lot), and no required value, including the container number on the invoice, is blank or unreadable. Count exact duplicate copies of a file once. A separate branch applies if one email has two or more invoices with different invoice numbers, two different versions of the invoice with the same invoice number, or two different COAs for the same lot."
+        }
+      },
+      {
+        "id": "r_quality",
+        "type": "rule",
+        "title": "Is there a quality problem?",
+        "details": "Comes before the paperwork checks. Don't ask the exporter to fix it or email them about it. Send the supervisor the lot, product, result and expiry date, plus anything else found, including missing paperwork. A blank or unreadable value is missing information, not a quality problem.",
+        "fields": {
+          "condition": "Does any COA show any of these: an overall result with any wording other than Pass (ignore capitals), such as Fail, Pending, Conditional or Conforms; an expiry date that can be read more than one way (e.g. 03/04/2027) or has no day (e.g. April 2027); or an expiry date less than 90 days after the date the latest email with an invoice or COA was received? On a re-check after a reply, count from that reply, not from the first email."
+        }
+      },
+      {
+        "id": "t_late",
+        "type": "trigger",
+        "title": "Exporter replies after clearance",
+        "details": "Any reply from the exporter in the same thread after the shipment was cleared: new or changed documents, a message only, or a file that can't be opened. Automatic out-of-office replies are ignored.",
+        "fields": {
+          "source": "Reply in a cleared shipment's email thread"
+        }
+      },
+      {
+        "id": "x_late",
+        "type": "exception",
+        "title": "Reply after clearance",
+        "details": "",
+        "fields": {
+          "when": "The exporter sends anything in the thread of a cleared shipment, other than an automatic out-of-office",
+          "handling": "Send it to the supervisor. Don't re-clear the shipment or email the exporter."
+        }
+      },
+      {
+        "id": "o_cleared",
+        "type": "outcome",
+        "title": "Cleared for receiving",
+        "details": "Email the invoice number, PO number, container number and lot numbers. Don't email the exporter. Any later reply from the exporter in the same thread, other than an automatic out-of-office, goes to the supervisor.",
+        "fields": {
+          "notify": "receiving-team@harborlinewarehouse.example"
+        }
+      }
+    ],
+    "removeCardIds": [],
+    "upsertConnections": [
+      {
+        "id": "e26",
+        "from": "r_present",
+        "to": "o_supervisor",
+        "label": "extra invoices or conflicting copies"
+      }
+    ],
+    "removeConnectionIds": []
+  }
+}

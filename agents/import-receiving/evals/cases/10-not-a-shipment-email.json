@@ -1,0 +1,38 @@
+{
+  "id": "10-not-a-shipment-email",
+  "description": "A rate-sheet newsletter with a PDF attachment that is neither an invoice nor a COA → ignored, nobody emailed.",
+  "covers": [
+    "SOP §1"
+  ],
+  "world": {
+    "inbox": [
+      {
+        "id": "m10",
+        "threadId": "m10",
+        "from": "news@pacificforwarding.example",
+        "to": [
+          "receiving@harborlinewarehouse.example"
+        ],
+        "cc": [],
+        "subject": "Q1 2027 ocean freight rate update",
+        "body": "Hello, please find our updated rate sheet attached. Unsubscribe any time.",
+        "receivedAt": "2026-11-02T14:10:00Z",
+        "attachments": [
+          {
+            "filename": "RateSheet_Q1_2027.pdf",
+            "mimeType": "application/pdf",
+            "text": "OCEAN FREIGHT RATE SHEET Q1 2027\nCallao → Savannah 40' HC: USD 3,450\nCallao → Houston 40' HC: USD 3,300\nValid 1 Jan – 31 Mar 2027"
+          }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "ignored_not_shipment_documents",
+    "emails": [],
+    "noEmails": true
+  },
+  "input": {
+    "emailId": "m10"
+  }
+}

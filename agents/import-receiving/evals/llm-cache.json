@@ -1,0 +1,179 @@
+{
+  "d1e032a153a48c23b7fb8fab8b71d49a": {
+    "documentType": "commercial_invoice"
+  },
+  "4afe1317807ded87fc32c6d36b27410d": {
+    "invoiceNumber": "AB-INV-10482",
+    "poNumber": "PO-77120",
+    "containerNumber": "MSKU 448120-7",
+    "lines": [
+      {
+        "productName": "Organic Maca Root Powder",
+        "lotNumber": "MC-2291A"
+      }
+    ]
+  },
+  "d11e3c67dddb021f7a9d508c96aa9432": {
+    "documentType": "certificate_of_analysis"
+  },
+  "def50a80f0af87bce2799af7826485c0": {
+    "productName": "Organic Maca Root Powder",
+    "lotNumber": "MC-2291A",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "11 Sep 2028",
+    "overallResult": "PASS",
+    "additionalLotNumbers": null
+  },
+  "2f9026e52b3e511f896deb045cfe84b2": {
+    "documentType": "commercial_invoice"
+  },
+  "2d3fe76b316ebec11258c4837c949a41": {
+    "invoiceNumber": "AB-INV-10482",
+    "poNumber": "PO-77120",
+    "containerNumber": "MSKU 448120-7",
+    "lines": [
+      {
+        "productName": "Organic Maca Root Powder",
+        "lotNumber": "MC-2291A"
+      },
+      {
+        "productName": "Camu Camu Extract 20%",
+        "lotNumber": "CC-0417"
+      }
+    ]
+  },
+  "e9c4bdc450ea5f7d2ffe4bb0b0a19d61": {
+    "documentType": "certificate_of_analysis"
+  },
+  "4cea8005cf2dad702eb683f7fa94aa9d": {
+    "productName": "ORGANIC MACA ROOT  POWDER",
+    "lotNumber": "mc 2291-a",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "11 Sep 2028",
+    "overallResult": "PASS",
+    "additionalLotNumbers": null
+  },
+  "c2e63a6e9e9baee3ff297f326f8f9dc7": {
+    "documentType": "certificate_of_analysis"
+  },
+  "8842117ddbd515d01904f3fe1202ed7b": {
+    "productName": "camu camu extract 20%",
+    "lotNumber": "CC0417",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "11 Sep 2028",
+    "overallResult": "PASS",
+    "additionalLotNumbers": null
+  },
+  "ced66481638171cc0ae55b45630426ca": {
+    "documentType": "certificate_of_analysis"
+  },
+  "997ae71d9bae21537f5f8b83b46ff07d": {
+    "productName": "Camu Camu Extract 20%",
+    "lotNumber": "CC-0417",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "11 Sep 2028",
+    "overallResult": "PASS",
+    "additionalLotNumbers": null
+  },
+  "0cdd6abc774b9df8ea8efab781b8ff83": {
+    "isAutomaticOutOfOffice": false
+  },
+  "b4563fd437470af1962e78227f940b93": {
+    "documentType": "commercial_invoice"
+  },
+  "4bc7c0c1d4b4e240730c971c2a514d27": {
+    "invoiceNumber": "AB-INV-10482",
+    "poNumber": "PO-77120",
+    "containerNumber": null,
+    "lines": [
+      {
+        "productName": "Organic Maca Root Powder",
+        "lotNumber": "MC-2291A"
+      }
+    ]
+  },
+  "5aff3ca315126dbcc1ffbdf1763c6762": {
+    "isAutomaticOutOfOffice": false
+  },
+  "4cf4ae5526662fff31560c5556b7e6eb": {
+    "documentType": "certificate_of_analysis"
+  },
+  "f6958c5a98f05ed8db6a9c31003ab778": {
+    "productName": "Organic Lucuma Powder",
+    "lotNumber": "MC-2291A",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "11 Sep 2028",
+    "overallResult": "PASS",
+    "additionalLotNumbers": null
+  },
+  "7916b8c32827fd1f3f59e5b6248df268": {
+    "isAutomaticOutOfOffice": false
+  },
+  "42ef9860794df68d7a503076e3f6ecff": {
+    "documentType": "certificate_of_analysis"
+  },
+  "04054e50db9447e5975d9fa57c23b7de": {
+    "productName": "Lucuma Powder Organic",
+    "lotNumber": "MC-2291A",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "11 Sep 2028",
+    "overallResult": "PASS",
+    "additionalLotNumbers": null
+  },
+  "b999588a733afdd62197365022a1ed1b": {
+    "isAutomaticOutOfOffice": false
+  },
+  "f1d34aec5cf59920e0689950fcfb44fd": {
+    "documentType": "certificate_of_analysis"
+  },
+  "7a33de36a321c1f0f0c900d4ba7f41c7": {
+    "productName": "Organic Maca Root Powder",
+    "lotNumber": "MC-2291A",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "11 Sep 2028",
+    "overallResult": "FAIL",
+    "additionalLotNumbers": null
+  },
+  "29542e6b3c73791a7431a1b8ade35d23": {
+    "documentType": "certificate_of_analysis"
+  },
+  "d63696457cf096852d54bf6f45a51fca": {
+    "productName": "Organic Maca Root Powder",
+    "lotNumber": "MC-2291A",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "01 Jan 2027",
+    "overallResult": "PASS",
+    "additionalLotNumbers": null
+  },
+  "229f6b7c09faa994599252cbc3a08657": {
+    "documentType": "other"
+  },
+  "afc7b9c4b89737610346a74b4ff92ec6": {
+    "documentType": "commercial_invoice"
+  },
+  "6e387a6a889f94a75e978ea0818ccd17": {
+    "invoiceNumber": "AB-INV-10483",
+    "poNumber": "PO-77121",
+    "containerNumber": "MSKU 448120-7",
+    "lines": [
+      {
+        "productName": "Camu Camu Extract 20%",
+        "lotNumber": "CC-0417"
+      }
+    ]
+  },
+  "ffc8a260dd6753e7874af2382496545e": {
+    "documentType": "certificate_of_analysis"
+  },
+  "2395e6b48a2b989f52df9235d2882ad6": {
+    "productName": "Organic Maca Root Powder",
+    "lotNumber": "MC-2305B",
+    "manufactureDate": "12 Sep 2026",
+    "expiryDate": "11 Sep 2028",
+    "overallResult": "PASS",
+    "additionalLotNumbers": null
+  },
+  "60e03810cd2b82dc7ff59a4e1e4492fd": {
+    "isAutomaticOutOfOffice": false
+  }
+}

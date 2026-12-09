@@ -1,0 +1,1 @@
+{"name":"@meridian/agent-builder","version":"0.1.0","private":true,"type":"module","exports":{".":"./src/index.ts","./*":"./src/*.ts"},"dependencies":{"@meridian/agent-skeleton":"*","@meridian/spec":"*","@temporalio/testing":"^1.11.7","@temporalio/worker":"^1.11.7","zod":"^4.1.13"}}
